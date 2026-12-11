@@ -1,0 +1,525 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Substation Transformer Bushing Maintenance &amp; Insulation Resistance Testing (Megger) — Virtual Labs</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/procedure.js" defer></script>
+  <script src="js/pretest.js" defer></script>
+  <script src="js/posttest.js" defer></script>
+  <script src="js/simulation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Virtual Labs Top Header -->
+  <header class="vl-header">
+    <div class="vl-header-inner">
+      <div class="vl-header-left">
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="hamburger-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="true"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="#aim" class="vl-logo-link" data-jump-section="aim">
+          <img
+            src="assets/images/vlabs-logo.svg"
+            alt="Virtual Labs — An MoE Govt of India Initiative"
+            class="vl-logo-img"
+          />
+        </a>
+      </div>
+      <div class="vl-header-right">
+        <span class="vl-lab-badge">Electrical Engineering &bull; High Voltage &amp; Substation Lab</span>
+        <span class="vl-sim-tag">EDUCATIONAL SIMULATION</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Navigation -->
+  <nav class="vl-breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="vl-breadcrumb">
+      <button type="button" data-jump-section="aim">Electrical Engineering</button>
+      <span class="crumb-sep" aria-hidden="true">&gt;</span>
+      <button type="button" data-jump-section="theory">Substation Engineering Lab</button>
+      <span class="crumb-sep" aria-hidden="true">&gt;</span>
+      <button type="button" data-jump-section="procedure">Experiments</button>
+      <span class="crumb-sep" aria-hidden="true">&gt;</span>
+      <span class="crumb-current" id="crumb-current-section">Aim</span>
+    </div>
+  </nav>
+
+  <!-- Main Workspace Shell -->
+  <div class="vl-shell">
+    <div class="vl-sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Left Vertical Navigation -->
+    <aside class="vl-sidebar" aria-label="Experiment Navigation">
+      <ul class="vl-nav-list">
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link active" data-section="aim">Aim</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="theory">Theory</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="pretest">Pretest</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="procedure">Procedure</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="simulation">Simulation</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="posttest">Posttest</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="references">References</button></li>
+        <li class="vl-nav-item"><button type="button" class="vl-nav-link" data-section="feedback">Feedback</button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="vl-main">
+      <div class="vl-exp-title-wrap">
+        <h1 class="vl-exp-title">
+          Substation Transformer Bushing Maintenance and Insulation Resistance Testing (Megger)
+        </h1>
+        <span class="vl-section-pill" id="active-section-pill">Aim</span>
+      </div>
+
+      <!-- ==================== 1. AIM ==================== -->
+      <section class="vl-section active" id="section-aim" data-section="aim">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Aim of the Experiment</h2>
+          <p style="font-size:1.08rem;color:#0f172a;font-weight:500;">
+            To study the construction and maintenance of substation transformer bushings and perform insulation resistance testing using a Megger to assess insulation condition.
+          </p>
+        </div>
+
+        <div class="vl-grid-2">
+          <div class="vl-card">
+            <h3 class="vl-topic-head" style="margin-top:0;">Learning Objectives</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;">
+              <li>Understand the internal and external construction of Porcelain, Oil-Impregnated Paper (OIP), and Resin-Impregnated Paper (RIP) transformer bushings.</li>
+              <li>Follow the safe substation isolation sequence (Circuit Breaker, Isolator, LOTO, voltage verification, and temporary earthing).</li>
+              <li>Identify physical bushing defects (cracks, surface contamination, moisture ingress, oil leakage, loose hardware) and perform safe surface cleaning.</li>
+              <li>Correctly wire a three-terminal digital Megger (<code>LINE</code>, <code>EARTH</code>, <code>GUARD</code>) and analyze Insulation Resistance (M&Omega; / G&Omega;), DAR, and PI.</li>
+            </ul>
+          </div>
+
+          <div class="vl-card">
+            <h3 class="vl-topic-head" style="margin-top:0;">Virtual Apparatus &amp; Safety Tools</h3>
+            <ul style="margin:6px 0 0 18px;padding:0;">
+              <li>Substation Power Transformer Bay (132/11 kV) with HV &amp; LV Bushings</li>
+              <li>Bay Circuit Breaker, Isolator Switch &amp; Lockout/Tagout (LOTO) Kit</li>
+              <li>Digital Insulation Resistance Tester (Megger) with LINE, EARTH &amp; GUARD leads</li>
+              <li>PPE Kit (HV Gloves, Helmet, Arc Shield, Dielectric Boots)</li>
+              <li>Maintenance Tools (Soft Brush, Insulating Cleaner Cloth, Dry Cloth, Torque Wrench, Discharge Stick)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vl-callout danger">
+          <strong>Mandatory Substation Safety Disclaimer:</strong> This Virtual Lab is an <strong>educational simulation only</strong>. All test voltages, readings, and assessment criteria are simulated for academic study. Real substation maintenance and high-voltage testing require qualified, authorized personnel, approved switching orders, equipment-specific OEM manuals, and applicable safety standards.
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-primary" data-jump-section="theory">Read Theory &rarr;</button>
+          <button type="button" class="btn btn-orange" data-jump-section="simulation">Open Interactive Simulation &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. THEORY ==================== -->
+      <section class="vl-section" id="section-theory" data-section="theory">
+        <div class="theory-toc">
+          <a href="#th-1">1. Power Transformers</a>
+          <a href="#th-2">2. Purpose of Bushings</a>
+          <a href="#th-3">3. Substation Importance</a>
+          <a href="#th-4">4. Construction</a>
+          <a href="#th-5">5. Types of Bushings</a>
+          <a href="#th-6">6. Common Defects</a>
+          <a href="#th-7">7. Preventive Maintenance</a>
+          <a href="#th-8">8. Insulation Resistance</a>
+          <a href="#th-9">9. Megger Principle</a>
+          <a href="#th-10">10. Measurement &amp; Interpretation</a>
+          <a href="#th-11">11. Affecting Factors</a>
+          <a href="#th-12">12. PI &amp; DAR</a>
+          <a href="#th-13">13. Safety Precautions</a>
+        </div>
+
+        <div class="vl-card" id="th-1">
+          <h2 class="vl-subhead" style="margin-top:0;">1. Introduction to Power Transformers</h2>
+          <p>
+            Power transformers are the backbone of electrical transmission and distribution substations, transferring electrical energy between voltage levels through electromagnetic induction. Inside a grounded steel tank filled with insulating mineral oil, laminated silicon-steel cores support primary (HV) and secondary (LV) copper windings. Because the tank is solidly bonded to the substation earth grid for personnel safety, bringing high-voltage conductors out of the tank without flashover requires specialized insulating interfaces called <strong>bushings</strong>.
+          </p>
+        </div>
+
+        <div class="vl-card" id="th-2">
+          <h2 class="vl-subhead" style="margin-top:0;">2. Definition and Purpose of Transformer Bushings</h2>
+          <p>
+            A <strong>transformer bushing</strong> is an insulated structure that provides a safe electrical and mechanical passage for an energized conductor (line or neutral lead) through a grounded barrier such as a transformer tank cover or turret. It serves two simultaneous functions:
+          </p>
+          <ul style="margin:6px 0 0 18px;">
+            <li><strong>Electrical Insulation:</strong> Withstands continuous operating voltage and switching/lightning impulses between the energized conductor and the grounded tank flange.</li>
+            <li><strong>Mechanical Support &amp; Current Conduction:</strong> Supports external busbar/conductor tension and carries full load current while maintaining an airtight, weather-resistant seal.</li>
+          </ul>
+        </div>
+
+        <div class="vl-card" id="th-3">
+          <h2 class="vl-subhead" style="margin-top:0;">3. Importance of Bushings in Substations</h2>
+          <p>
+            Bushings operate under severe combined electrical, thermal, and environmental stress—experiencing full load heating internally while enduring rain, solar radiation, industrial pollution, and coastal salt externally. Utility reliability surveys consistently identify bushing failures among the top causes of unplanned power transformer outages and catastrophic tank fires. Consequently, routine visual inspection, cleaning, and diagnostic insulation testing are vital preventive maintenance practices.
+          </p>
+        </div>
+
+        <div class="vl-card" id="th-4">
+          <h2 class="vl-subhead" style="margin-top:0;">4. Construction of Transformer Bushings</h2>
+          <p>
+            High-voltage substation bushings typically employ a <strong>condenser-graded construction</strong> consisting of a central conductor, concentric capacitive grading core, external weather-shed housing, mounting flange, and oil-expansion assembly:
+          </p>
+          <ul style="margin:6px 0 10px 18px;">
+            <li><strong>Central Conductor:</strong> Copper or aluminum rod/tube (or draw-lead) carrying load current from the transformer winding to the top terminal stud.</li>
+            <li><strong>Condenser Core:</strong> Layers of kraft paper (or dry resin-impregnated matrix) interleaved with concentric aluminum foil grading layers that divide radial and axial electric stress uniformly.</li>
+            <li><strong>External Weather Sheds:</strong> Alternating large and small ribs of glazed porcelain or composite silicone rubber that maximize surface creepage distance and interrupt continuous rainwater films.</li>
+            <li><strong>Grounded Mounting Flange &amp; Test Tap:</strong> Cast-metal flange bolted onto the transformer turret at earth potential, often housing a capacitance/test tap (which must remain safely grounded in service).</li>
+            <li><strong>Oil Expansion Head &amp; Sight Glass:</strong> Sealed top dome (in oil-filled bushings) accommodating thermal oil volume changes and showing oil level.</li>
+          </ul>
+
+          <div class="diagram-figure">
+            <svg viewBox="0 0 680 280" width="660" height="270" role="img" aria-label="Cross-section diagram of a condenser transformer bushing">
+              <rect x="0" y="0" width="680" height="280" fill="#fbfdff" rx="8"/>
+              <!-- Top terminal -->
+              <rect x="322" y="18" width="16" height="26" fill="#d97706" stroke="#78350f"/>
+              <!-- Oil expansion dome -->
+              <rect x="298" y="44" width="64" height="26" rx="6" fill="#94a3b8" stroke="#334155"/>
+              <rect x="346" y="49" width="10" height="16" fill="#fef08a" stroke="#334155"/>
+              <!-- Outer weather sheds -->
+              <polygon points="282,78 378,78 368,90 292,90" fill="#9a3412" stroke="#431407"/>
+              <polygon points="278,94 382,94 370,106 290,106" fill="#9a3412" stroke="#431407"/>
+              <polygon points="282,110 378,110 368,122 292,122" fill="#9a3412" stroke="#431407"/>
+              <polygon points="278,126 382,126 370,138 290,138" fill="#9a3412" stroke="#431407"/>
+              <polygon points="282,142 378,142 368,154 292,154" fill="#9a3412" stroke="#431407"/>
+              <!-- Cutaway Condenser Core -->
+              <rect x="304" y="72" width="52" height="145" fill="#fef3c7" stroke="#b45309"/>
+              <!-- Grading foils -->
+              <line x1="312" y1="84" x2="312" y2="196" stroke="#1e40af" stroke-width="1.6"/>
+              <line x1="318" y1="78" x2="318" y2="204" stroke="#1e40af" stroke-width="1.6"/>
+              <line x1="342" y1="78" x2="342" y2="204" stroke="#1e40af" stroke-width="1.6"/>
+              <line x1="348" y1="84" x2="348" y2="196" stroke="#1e40af" stroke-width="1.6"/>
+              <!-- Central Conductor -->
+              <rect x="325" y="44" width="10" height="205" fill="#f59e0b" stroke="#78350f"/>
+              <!-- Mounting Flange -->
+              <rect x="260" y="162" width="140" height="16" rx="2" fill="#475569" stroke="#0f172a"/>
+              <!-- Test tap -->
+              <rect x="400" y="165" width="16" height="10" fill="#2563eb" stroke="#1e3a8a"/>
+              <!-- Lower Oil End -->
+              <path d="M 308 178 L 352 178 L 344 238 L 316 238 Z" fill="#fed7aa" stroke="#9a3412"/>
+              <circle cx="330" cy="249" r="9" fill="#94a3b8" stroke="#334155"/>
+
+              <!-- Callout Labels -->
+              <g font-size="11.5" fill="#1e293b" font-weight="600">
+                <line x1="338" y1="28" x2="435" y2="28" stroke="#64748b"/>
+                <text x="442" y="32">Top Terminal Stud</text>
+
+                <line x1="362" y1="57" x2="435" y2="57" stroke="#64748b"/>
+                <text x="442" y="61">Oil Expansion Head &amp; Sight Glass</text>
+
+                <line x1="382" y1="100" x2="435" y2="100" stroke="#64748b"/>
+                <text x="442" y="104">Weather Sheds (Creepage Path)</text>
+
+                <line x1="348" y1="130" x2="435" y2="130" stroke="#64748b"/>
+                <text x="442" y="134">Concentric Condenser Grading Foils</text>
+
+                <line x1="416" y1="170" x2="435" y2="170" stroke="#64748b"/>
+                <text x="442" y="174">Grounded Flange &amp; Test Tap</text>
+
+                <line x1="335" y1="215" x2="435" y2="215" stroke="#64748b"/>
+                <text x="442" y="219">Lower Oil-End Shield (Inside Tank)</text>
+
+                <line x1="325" y1="116" x2="215" y2="116" stroke="#64748b"/>
+                <text x="42" y="120">Central Copper Conductor</text>
+
+                <line x1="260" y1="170" x2="215" y2="170" stroke="#64748b"/>
+                <text x="58" y="174">Tank Cover (Earth Ref.)</text>
+              </g>
+            </svg>
+            <div class="diagram-caption">Figure 1: Schematic Cross-Section of a Condenser-Graded Substation Transformer Bushing.</div>
+          </div>
+        </div>
+
+        <div class="vl-card" id="th-5">
+          <h2 class="vl-subhead" style="margin-top:0;">5. Types of Transformer Bushings</h2>
+          <div class="vl-table-wrap">
+            <table class="vl-table">
+              <thead>
+                <tr>
+                  <th>Bushing Type</th>
+                  <th>Core / Dielectric Construction</th>
+                  <th>Key Characteristics &amp; Maintenance Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Porcelain Bushings</strong> (Solid / Bulk Oil)</td>
+                  <td>Glazed wet-process ceramic shell with air/oil space around a solid conductor (common up to ~33–52 kV).</td>
+                  <td>Mechanically rigid and UV-resistant, but heavier and vulnerable to chipped sheds, glaze cracks, and surface pollution tracking.</td>
+                </tr>
+                <tr>
+                  <td><strong>Oil-Impregnated Paper (OIP)</strong></td>
+                  <td>Kraft paper wound with concentric aluminum grading foils, vacuum-dried and impregnated with transformer mineral oil inside a porcelain/composite shell.</td>
+                  <td>Excellent dielectric performance at EHV levels; requires monitoring of oil sight glass, flange gaskets against oil leaks, and moisture ingress.</td>
+                </tr>
+                <tr>
+                  <td><strong>Resin-Impregnated Paper (RIP)</strong></td>
+                  <td>Dry condenser core impregnated with curable epoxy resin (often paired with hydrophobic silicone composite weather sheds).</td>
+                  <td>Oil-free and non-flammable, reduced leak risk, can be mounted at any angle; requires clean surface care and dry storage before installation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="vl-card" id="th-6">
+          <h2 class="vl-subhead" style="margin-top:0;">6. Common Bushing Defects</h2>
+          <div class="vl-grid-2">
+            <ul style="margin:0 0 0 18px;">
+              <li><strong>Cracks &amp; Mechanical Damage:</strong> Chipped porcelain skirts, hairline glaze crazing, or torn silicone sheds reduce creepage distance and admit moisture.</li>
+              <li><strong>Surface Contamination:</strong> Cement dust, industrial soot, or coastal salt forms conductive films when damp, causing surface tracking and flashover.</li>
+              <li><strong>Moisture Ingress:</strong> Failed gaskets or saturated breathers introduce water into oil/paper, sharply degrading dielectric strength.</li>
+            </ul>
+            <ul style="margin:0 0 0 18px;">
+              <li><strong>Insulation Deterioration:</strong> Thermal aging, oxidation, and partial discharges carbonize paper insulation over service life.</li>
+              <li><strong>Oil Leakage:</strong> Dark oil streaks around flanges or low sight-glass levels indicate compromised seals in OIP bushings.</li>
+              <li><strong>Loose Connections:</strong> Corroded or under-torqued top terminal clamps cause local overheating and hot spots.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vl-card" id="th-7">
+          <h2 class="vl-subhead" style="margin-top:0;">7. Importance of Preventive Maintenance</h2>
+          <p>
+            Preventive maintenance shifts asset management from reactive failure recovery to condition-based reliability. Scheduled inspections, careful surface cleaning, terminal tightness verification, and periodic insulation resistance trending detect early moisture, seal weeping, or surface pollution before a single bushing fault escalates into a substation outage.
+          </p>
+        </div>
+
+        <div class="vl-card" id="th-8">
+          <h2 class="vl-subhead" style="margin-top:0;">8. Introduction to Insulation Resistance</h2>
+          <p>
+            <strong>Insulation Resistance (IR)</strong> is the opposition offered by an insulating medium to steady direct current flow between energized conductive parts and grounded structures. Expressed in Megaohms (M&Omega;) or Gigaohms (G&Omega;), high IR indicates dry, intact dielectric separation, whereas sharp drops point toward moisture, surface contamination, or deteriorated insulation.
+          </p>
+        </div>
+
+        <div class="vl-card" id="th-9">
+          <h2 class="vl-subhead" style="margin-top:0;">9. Working Principle of a Megger</h2>
+          <p>
+            A <strong>Megger</strong> (digital or hand-cranked Insulation Resistance Tester) generates a regulated DC high voltage (typically 500 V to 5000 V DC depending on equipment class) and measures the tiny microampere/milliampere current returning from the test object. Three terminals support diagnostic accuracy:
+          </p>
+          <ul style="margin:6px 0 10px 18px;">
+            <li><strong>LINE (+):</strong> Connects to the isolated bushing conductor stud under test.</li>
+            <li><strong>EARTH (-):</strong> Connects to the grounded transformer tank / mounting flange.</li>
+            <li><strong>GUARD:</strong> Connects to a conductive collar around the lower shed surface to shunt surface leakage current directly back to the source, bypassing the measurement ammeter so only internal bulk insulation current is measured.</li>
+          </ul>
+
+          <div class="diagram-figure">
+            <svg viewBox="0 0 660 220" width="640" height="215" role="img" aria-label="Three-terminal Megger test connection diagram showing LINE, EARTH, and GUARD paths">
+              <rect x="0" y="0" width="660" height="220" fill="#fbfdff" rx="8"/>
+              <!-- Megger Box -->
+              <rect x="24" y="34" width="185" height="145" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+              <text x="116" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#38bdf8">DIGITAL MEGGER</text>
+              <rect x="44" y="68" width="145" height="36" rx="4" fill="#d9f99d"/>
+              <text x="116" y="91" text-anchor="middle" font-size="13" font-weight="800" fill="#142608">R = V_DC / I_meas</text>
+              <!-- Terminals -->
+              <circle cx="195" cy="122" r="7" fill="#ef4444" stroke="#fff"/>
+              <text x="178" y="126" text-anchor="end" font-size="10.5" font-weight="700" fill="#fca5a5">LINE</text>
+              <circle cx="195" cy="144" r="7" fill="#2563eb" stroke="#fff"/>
+              <text x="178" y="148" text-anchor="end" font-size="10.5" font-weight="700" fill="#93c5fd">GUARD</text>
+              <circle cx="195" cy="166" r="7" fill="#111827" stroke="#9ca3af"/>
+              <text x="178" y="170" text-anchor="end" font-size="10.5" font-weight="700" fill="#cbd5e1">EARTH</text>
+
+              <!-- Bushing Schematic on Right -->
+              <rect x="425" y="28" width="16" height="142" fill="#f59e0b" stroke="#78350f"/>
+              <rect x="405" y="48" width="56" height="96" rx="4" fill="#fed7aa" stroke="#9a3412" opacity="0.8"/>
+              <rect x="392" y="122" width="82" height="10" fill="#2563eb"/>
+              <text x="480" y="131" font-size="10.5" font-weight="700" fill="#1d4ed8">Guard Collar (Surface Leakage Shunt)</text>
+              <rect x="378" y="148" width="130" height="18" fill="#475569" stroke="#1e293b"/>
+              <text x="516" y="161" font-size="11" font-weight="700" fill="#1e293b">Grounded Tank Flange</text>
+
+              <!-- Leads -->
+              <path d="M 202 122 Q 300 40 425 36" fill="none" stroke="#dc2626" stroke-width="3"/>
+              <path d="M 202 144 Q 300 130 392 127" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="5 3"/>
+              <path d="M 202 166 L 378 158" fill="none" stroke="#111827" stroke-width="3"/>
+
+              <text x="315" y="196" text-anchor="middle" font-size="11" fill="#334155">Bulk current flows from Conductor through Insulation to EARTH; surface leakage is diverted via GUARD.</text>
+            </svg>
+            <div class="diagram-caption">Figure 2: Three-Terminal Megger Measurement Arrangement (LINE, EARTH, and GUARD).</div>
+          </div>
+        </div>
+
+        <div class="vl-card" id="th-10">
+          <h2 class="vl-subhead" style="margin-top:0;">10. Insulation Resistance Measurement &amp; Interpretation</h2>
+          <p>
+            When DC voltage <i>V</i><sub>DC</sub> is applied across a bushing, total current comprises three components:
+          </p>
+          <div class="formula-box">
+            <i>R</i>(<i>t</i>) = <i>V</i><sub>DC</sub> / [ <i>I</i><sub>c</sub>(<i>t</i>) + <i>I</i><sub>a</sub>(<i>t</i>) + <i>I</i><sub>l</sub> ]
+            <code>where I_c(t) = capacitive charging current (decays rapidly in seconds), I_a(t) = dielectric absorption current (decays over minutes), and I_l = steady conduction/leakage current.</code>
+          </div>
+          <p>
+            In dry, healthy insulation, <i>I</i><sub>c</sub> and <i>I</i><sub>a</sub> decay while <i>I</i><sub>l</sub> remains very small, so apparent resistance <i>R</i>(<i>t</i>) climbs steadily over time. In moist or contaminated insulation, large steady <i>I</i><sub>l</sub> dominates, causing lower resistance and a flat <i>R</i>&ndash;<i>t</i> curve.
+          </p>
+          <div class="vl-callout">
+            <strong>Engineering Standard Note:</strong> Universal pass/fail limits do <em>not</em> exist across all bushings. Real acceptance criteria depend on the equipment manufacturer's manual, bushing voltage class, insulation technology (OIP vs. RIP vs. porcelain), ambient temperature correction, historical commissioning trends, and standards such as IEEE Std C57.19.00, IEEE Std 43, and IEC 60137.
+          </div>
+        </div>
+
+        <div class="vl-card" id="th-11">
+          <h2 class="vl-subhead" style="margin-top:0;">11. Factors Affecting Insulation Resistance</h2>
+          <ul style="margin:6px 0 0 18px;">
+            <li><strong>Temperature:</strong> Insulation exhibits a negative temperature coefficient—resistance drops roughly by half for every 10&ndash;15 &deg;C rise. Readings are typically normalized to a reference temperature (e.g., 20 &deg;C) using temperature correction factors (<i>R</i><sub>ref</sub> = <i>R</i><sub>T</sub> &times; <i>K</i><sub>T</sub>).</li>
+            <li><strong>Humidity:</strong> High relative humidity (&gt;70%) promotes thin moisture condensation films over external sheds, increasing surface leakage.</li>
+            <li><strong>Internal Moisture:</strong> Water absorbed into paper/oil lowers bulk resistance and masks dielectric polarization.</li>
+            <li><strong>Surface Contamination:</strong> Dust, salt, and industrial residues lower surface resistance dramatically when combined with damp air.</li>
+            <li><strong>Insulation Ageing:</strong> Thermal cycling and oxidation break down polymer/cellulose chains over years, gradually lowering baseline IR.</li>
+          </ul>
+        </div>
+
+        <div class="vl-card" id="th-12">
+          <h2 class="vl-subhead" style="margin-top:0;">12. Polarization Index (PI) and Dielectric Absorption Ratio (DAR)</h2>
+          <p>
+            Time-resistance ratios reduce dependence on temperature and geometry by comparing readings at two intervals during the same test:
+          </p>
+          <div class="formula-box">
+            DAR = <i>R</i><sub>60s</sub> / <i>R</i><sub>30s</sub> &nbsp;&nbsp;&nbsp;&nbsp; and &nbsp;&nbsp;&nbsp;&nbsp; PI = <i>R</i><sub>600s</sub> / <i>R</i><sub>60s</sub>
+            <code>DAR compares 1-minute to 30-second resistance; PI compares 10-minute to 1-minute resistance.</code>
+          </div>
+          <p>
+            When dielectric absorption is healthy, resistance continues rising significantly over 1 to 10 minutes (yielding higher DAR/PI values above 1.25&ndash;2.0). Ratios near 1.0 suggest that steady leakage current from moisture or contamination is masking polarization. Note that extremely high-resistance dry systems may reach instrument upper limits quickly, so DAR/PI must always be interpreted alongside absolute IR and OEM guidance.
+          </p>
+        </div>
+
+        <div class="vl-card" id="th-13">
+          <h2 class="vl-subhead" style="margin-top:0;">13. Maintenance Precautions and Safety Procedures</h2>
+          <ul style="margin:6px 0 0 18px;">
+            <li>Always operate under an approved <strong>Permit-to-Work (PTW)</strong> and <strong>Lockout/Tagout (LOTO)</strong> regime.</li>
+            <li>Open the <strong>Circuit Breaker</strong> before opening the off-load <strong>Isolator</strong>; verify <strong>0 V</strong> with a calibrated voltage detector before approaching.</li>
+            <li>Discharge and temporarily earth equipment before touching bushings, and <strong>discharge stored capacitive DC energy after Megger testing</strong> before disconnecting test leads.</li>
+            <li>Wear appropriate insulated gloves, safety helmet, arc-rated face shield, and dielectric footwear.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== 3. PRETEST ==================== -->
+      <section class="vl-section" id="section-pretest" data-section="pretest">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Pre-Experiment Knowledge Check</h2>
+          <p style="margin:0;">
+            Assess your conceptual readiness on transformer bushing construction, insulation resistance, Megger terminals, and substation safety precautions before entering the simulation.
+          </p>
+        </div>
+        <div id="pretest-container"></div>
+      </section>
+
+      <!-- ==================== 4. PROCEDURE ==================== -->
+      <section class="vl-section" id="section-procedure" data-section="procedure">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Sequential Laboratory Procedure (12 Steps)</h2>
+          <p style="margin:0;">
+            Follow this exact 12-step maintenance and Megger testing sequence in the interactive simulation. Each safety and wiring milestone acts as an interlock before proceeding.
+          </p>
+        </div>
+        <div id="procedure-container"></div>
+      </section>
+
+      <!-- ==================== 5. SIMULATION ==================== -->
+      <section class="vl-section" id="section-simulation" data-section="simulation">
+        <div id="simulation-root"></div>
+      </section>
+
+      <!-- ==================== 6. POSTTEST ==================== -->
+      <section class="vl-section" id="section-posttest" data-section="posttest">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Post-Experiment Assessment</h2>
+          <p style="margin:0;">
+            Evaluate your practical understanding of maintenance sequencing, visual fault diagnosis, Megger lead wiring, DAR/PI interpretation, and post-test discharging.
+          </p>
+        </div>
+        <div id="posttest-container"></div>
+      </section>
+
+      <!-- ==================== 7. REFERENCES ==================== -->
+      <section class="vl-section" id="section-references" data-section="references">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Standards, Textbooks &amp; Reference Links</h2>
+          <ol style="margin:8px 0 0 20px;line-height:1.8;">
+            <li><strong>IEEE Std C57.19.00:</strong> <em>IEEE Standard General Requirements and Test Procedure for Power Apparatus Bushings</em>.</li>
+            <li><strong>IEEE Std 43:</strong> <em>IEEE Recommended Practice for Testing Insulation Resistance of Electric Machinery</em> (Insulation Resistance, DAR, and PI principles).</li>
+            <li><strong>IEC 60137:</strong> <em>Insulated Bushings for Alternating Voltages Above 1000 V</em>.</li>
+            <li><strong>CIGRE Technical Brochure 755:</strong> <em>Transformer Bushing Reliability and Condition Assessment</em>.</li>
+            <li><strong>C. L. Wadhwa:</strong> <em>High Voltage Engineering</em>, New Age International Publishers.</li>
+            <li><strong>M. S. Naidu &amp; V. Kamaraju:</strong> <em>High Voltage Engineering</em>, McGraw Hill Education.</li>
+            <li><strong>Virtual Labs Reference Portal (IIT Kanpur):</strong> <a href="https://fm-iitk.vlabs.ac.in/List%20of%20experiments.html" target="_blank" rel="noopener noreferrer">https://fm-iitk.vlabs.ac.in/List%20of%20experiments.html</a></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== 8. FEEDBACK ==================== -->
+      <section class="vl-section" id="section-feedback" data-section="feedback">
+        <div class="vl-card">
+          <h2 class="vl-subhead" style="margin-top:0;">Virtual Lab Experiment Feedback</h2>
+          <p style="margin:0 0 14px;color:#4b5563;">
+            Share your learning experience with the Substation Transformer Bushing Maintenance and Megger Testing virtual lab.
+          </p>
+          <div id="feedback-confirmation" class="vl-callout hidden"></div>
+          <form id="vl-feedback-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fb-name">Full Name (Optional)</label>
+                <input type="text" id="fb-name" placeholder="e.g., Ananya Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="fb-role">Role</label>
+                <select id="fb-role">
+                  <option value="Undergraduate Student">Undergraduate Student</option>
+                  <option value="Postgraduate Student">Postgraduate Student</option>
+                  <option value="Faculty / Lab Instructor">Faculty / Lab Instructor</option>
+                  <option value="Engineering Trainee">Engineering Trainee</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="fb-rating">Overall Simulation Quality</label>
+                <select id="fb-rating">
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Very Good</option>
+                  <option value="3">3 — Good</option>
+                  <option value="2">2 — Fair</option>
+                  <option value="1">1 — Needs Improvement</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="fb-clarity">Clarity of Step-by-Step Guidance</label>
+                <select id="fb-clarity">
+                  <option value="Very Clear">Very Clear</option>
+                  <option value="Clear">Clear</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Needs More Hints">Needs More Hints</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom:14px;">
+              <label for="fb-comments">Comments &amp; Suggestions *</label>
+              <textarea id="fb-comments" rows="4" placeholder="What worked well, and what could improve your learning experience?"></textarea>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="submit" class="btn btn-primary">Submit Feedback</button>
+              <button type="button" class="btn btn-outline" id="btn-reset-feedback">Clear Form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="vl-footer">
+    <span><strong>Virtual Labs Educational Simulation:</strong> Substation Transformer Bushing Maintenance &amp; Insulation Resistance Testing (Megger).</span>
+    <span>Safety Notice: Synthetic educational values only — live substation equipment requires authorized personnel and approved procedures.</span>
+  </footer>
+</body>
+</html>
